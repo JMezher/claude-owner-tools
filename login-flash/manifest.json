@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Login Flash",
+  "version": "1.4.1",
+  "description": "Faint flashing yellow on any tab that needs a sign-in: page glow, blinking tab icon, and the tab group header when the group is collapsed.",
+  "permissions": ["tabs", "tabGroups", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "action": { "default_title": "Login Flash: click to stop flashing on this tab" },
+  "icons": { "128": "icon128.png" }
+}
